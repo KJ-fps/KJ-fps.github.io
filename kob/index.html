@@ -171,10 +171,17 @@ pre{white-space:pre-wrap;background:#0e0e0d;border:1px solid var(--line);border-
 <label class="f">Rang</label>
 <select data-m="rang">
 <option value="">—</option>
+<optgroup label="Direction">
 <option>👑 Chèf</option>
 <option>🦈 Bra dwat</option>
-<option>⚓ Sòlda</option>
+<option>🎖️ Kòmandan</option>
+</optgroup>
+<optgroup label="Membres">
+<option>⚓ Kapitèn</option>
+<option>🔥 Vanyan</option>
+<option>🔫 Sòlda</option>
 <option>🌱 Ti moun</option>
+</optgroup>
 </select>
 <div class="row">
 <div><label class="f">Pseudo Discord</label><input type="text" data-m="discord"></div>
@@ -202,7 +209,7 @@ pre{white-space:pre-wrap;background:#0e0e0d;border:1px solid var(--line);border-
 <li>Toujours poli et respectueux, même si le candidat ne convient pas.</li>
 <li>Ne jamais promettre un rang ni une place.</li>
 <li>Ne jamais donner l'emplacement du <b>labo</b> ni les infos des <b>convois</b>.</li>
-<li>La décision finale revient au <b>👑 Chèf</b> et au <b>🦈 Bra dwat</b>.</li>
+<li>La décision finale revient à la <b>Direction</b> (👑 Chèf, 🦈 Bra dwat, 🎖️ Kòmandan).</li>
 <li>Candidature bâclée ou copiée : refus direct.</li>
 <li>Effectif : <b>8 membres minimum</b>, <b>12 maximum</b>.</li>
 </ul>
@@ -211,7 +218,10 @@ pre{white-space:pre-wrap;background:#0e0e0d;border:1px solid var(--line);border-
 <h2>Parcours d'une recrue</h2>
 <ul class="rules">
 <li><b>🌱 Ti moun</b> : période d'essai de 2 semaines, pas d'accès au labo.</li>
-<li><b>⚓ Sòlda</b> : validé par le Chèf ou le Bra dwat après l'essai.</li>
+<li><b>🔫 Sòlda</b> : validé par la Direction après l'essai.</li>
+<li><b>🔥 Vanyan</b> : Sòlda ancien, aguerri et de confiance.</li>
+<li><b>⚓ Kapitèn</b> : pilote et chef de bateau pendant les convois.</li>
+<li><b>🎖️ Kòmandan</b> : dirige les convois et les braquages sur le terrain (Direction).</li>
 </ul>
 </div>
 <div class="card">
@@ -239,7 +249,7 @@ const STEPS=[
 {t:"Convocation",s:"Fixer l'entretien",items:["Entretien fixé avec le candidat"],tip:"Le jour J, il attend dans ⏳・attente-recrutement."},
 {t:"Entretien HRP",s:"Dans 🎙️・recrutement",items:["Questions HRP posées"],q:["Présente-toi rapidement (âge, expérience RP, disponibilités).","As-tu déjà joué dans un gang ou un groupe illégal en RP ? Lequel et à quel poste ?","Le RP des K.O.B. se passe beaucoup sur l'eau (bateaux, convois, îles). Ça te parle ? Tu sais piloter un bateau en jeu ?","Comment tu joues un perso haïtien sans tomber dans la caricature ?","Ton perso se fait arrêter pendant un convoi et perd toute la marchandise. Comment tu le vis en RP comme en HRP ?","Comment tu fais pour ne jamais utiliser en jeu une info du gang apprise sur Discord ?"]},
 {t:"Entretien RP",s:"Questions dans le personnage",items:["Questions RP posées"],q:["Présente ton personnage : nom, âge, origines. Quel est son lien avec Haïti ?","Qui t'a amené jusqu'aux K.O.B. ?","Que sais-tu de nous ? (un bon candidat en dit peu)","Chez nous, on ne lâche jamais un frère. Tu es prêt à ça ?","Mise en situation : les garde-côtes interceptent ton bateau pendant un convoi. Tu fais quoi ?","Mise en situation : un acheteur de Los Santos veut connaître d'où vient la marchandise. Tu réagis comment ?","Mise en situation : le Bra dwat te donne un ordre que tu trouves injuste. Tu fais quoi ?","Mise en situation : tu découvres qu'un frère parle à la police. Tu fais quoi ?"],tip:"Les questions RP se posent en restant dans le personnage."},
-{t:"Validation",s:"Décision du Chèf / Bra dwat",items:["Compte-rendu posté et avis du 👑 Chèf ou du 🦈 Bra dwat","Réponse donnée et ticket fermé"]}
+{t:"Validation",s:"Décision de la Direction",items:["Compte-rendu posté et avis de la Direction (Chèf, Bra dwat, Kòmandan)","Réponse donnée et ticket fermé"]}
 ];
 const ONBOARD=["Rôle 🌱 Ti moun donné (⏳ Candidat retiré)","Ajouté dans 📋・effectif","Suivi ouvert dans 👀・suivi-recrues"];
 
@@ -308,7 +318,7 @@ function update(){
 🗓️ Fin de la période d'essai : ${end||'—'}
 🎙️ Recruteur référent : ${f.recruteur||'—'}
 📝 Observations :
-📌 Avis final : Validé Sòlda / Prolongation / Renvoi`}
+📌 Avis final : Validé 🔫 Sòlda / Prolongation / Renvoi`}
  else sb.classList.add('hide');
 }
 function flash(t,ok){const e=$('#toast');e.textContent=t;e.style.background=ok?'':'var(--red)';e.classList.add('show');setTimeout(()=>{e.classList.remove('show');e.textContent='Copié !';e.style.background=''},2200)}
@@ -327,25 +337,26 @@ function all(){renderSteps();renderFields();update()}
 all();
 
 /* ===== MEMBRES ===== */
-const RANKS=['👑 Chèf','🦈 Bra dwat','⚓ Sòlda','🌱 Ti moun'];
+const RANKS=['👑 Chèf','🦈 Bra dwat','🎖️ Kòmandan','⚓ Kapitèn','🔥 Vanyan','🔫 Sòlda','🌱 Ti moun'];
 const SEED=[
  {nom:'Jean-Wesley « Gwosak » Bellegarde',rang:'👑 Chèf',discord:'iproxinox',id:'844622255567667203'},
  {nom:'Reken « Woodley » Laguerre',rang:'🦈 Bra dwat',discord:'kj_fps',id:'825386574588936202'},
- {nom:'Davidson « Ti glok » Jean-Baptiste',rang:'⚓ Sòlda',discord:'limitrakuten_84143',id:'1214398582044754013'},
- {nom:'Jameson « Zandolit » Pierre-Louis',rang:'⚓ Sòlda'},
- {nom:'Lovinsky « Tonnè » Célestin',rang:'⚓ Sòlda'}
+ {nom:'Davidson « Ti glok » Jean-Baptiste',rang:'🔫 Sòlda',discord:'limitrakuten_84143',id:'1214398582044754013'},
+ {nom:'Jameson « Zandolit » Pierre-Louis',rang:'🔫 Sòlda'},
+ {nom:'Lovinsky « Tonnè » Célestin',rang:'🔫 Sòlda'}
 ];
 let mb=null;
 try{mb=JSON.parse(localStorage.getItem('kob_membres'))}catch(e){}
 function saveM(){try{localStorage.setItem('kob_membres',JSON.stringify(mb))}catch(e){}}
 if(!mb||!mb.m){mb={cur:null,m:{}};SEED.forEach((f,i)=>{mb.m[uid()+i]={f:{...f},created:Date.now()+i}})}
+Object.values(mb.m).forEach(x=>{if(x.f&&x.f.rang==='⚓ Sòlda')x.f.rang='🔫 Sòlda'});
 saveM();
 function rankIdx(r){const i=RANKS.indexOf(r);return i<0?99:i}
 function sortedIds(){return Object.keys(mb.m).sort((a,b)=>rankIdx(mb.m[a].f.rang)-rankIdx(mb.m[b].f.rang)||mb.m[a].created-mb.m[b].created)}
 function renderMList(){
  const ids=sortedIds();
  $('#mcount').textContent=`${ids.length} / 12 membres · minimum 8`;
- $('#mlist').innerHTML=ids.length?ids.map(id=>{const f=mb.m[id].f;const top=rankIdx(f.rang)<2;
+ $('#mlist').innerHTML=ids.length?ids.map(id=>{const f=mb.m[id].f;const top=rankIdx(f.rang)<3;
   return `<div class="cand" data-mid="${id}"><div class="mname"><b>${esc(f.nom)||'Sans nom'}</b><span class="mmeta">${esc(f.discord)||'Discord non renseigné'}</span></div>${f.rang?`<span class="badge ${top?'b-top':'b-run'}">${esc(f.rang)}</span>`:''}<span class="chev">›</span></div>`}).join(''):'<p class="sub">Aucun membre pour l\'instant.</p>';
  $$('[data-mid]').forEach(e=>e.onclick=()=>openM(e.dataset.mid));
 }
