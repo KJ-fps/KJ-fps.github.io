@@ -35,3 +35,5 @@ Musique : Open Lo-Fi, https://github.com/btahir/open-lofi, CC0 1.0 (domaine publ
   Rain on Your Hoodie
   Last Call at Table Nine
   Last Call in C Minor
+
+Voix en ligne (voix.wasm) : codec Opus (Xiph.Org, BSD-3) via @evan/opus 1.0.3, MIT, (c) 2021 evanwashere.
