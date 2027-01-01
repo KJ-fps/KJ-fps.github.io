@@ -25,3 +25,13 @@ SOFTWARE.
 
 Bande et queue : Kenney (kenney.nl), CC0 1.0
 Textures et meubles : Poly Haven, CC0 1.0
+
+Musique : Open Lo-Fi, https://github.com/btahir/open-lofi, CC0 1.0 (domaine public)
+  Cassette Basement Bounce
+  Headlights on the Divider
+  Sunset Offbeat
+  Golden Afternoon Groove
+  Glow on the Overpass
+  Rain on Your Hoodie
+  Last Call at Table Nine
+  Last Call in C Minor
