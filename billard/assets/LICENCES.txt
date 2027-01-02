@@ -37,3 +37,5 @@ Musique : Open Lo-Fi, https://github.com/btahir/open-lofi, CC0 1.0 (domaine publ
   Last Call in C Minor
 
 Voix en ligne (voix.wasm) : codec Opus (Xiph.Org, BSD-3) via @evan/opus 1.0.3, MIT, (c) 2021 evanwashere.
+
+Polices : Red Hat Display et Red Hat Text (Red Hat, SIL OFL 1.1), Barlow Condensed (SIL OFL 1.1).
